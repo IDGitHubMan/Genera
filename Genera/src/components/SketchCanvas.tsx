@@ -1,6 +1,10 @@
 import { useEffect, useRef } from "react";
 import ParticleEngine from "../../../engine/ParticleEngine";
-export default function SketchCanvas({}) {
+
+interface CanvasProps {
+  style?: React.CSSProperties;
+}
+export default function SketchCanvas({ style }: CanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationFrameRef = useRef<number | null>(null);
 
@@ -36,5 +40,5 @@ export default function SketchCanvas({}) {
       }
     };
   }, []);
-  return <canvas ref={canvasRef}></canvas>;
+  return <canvas ref={canvasRef} style={style}></canvas>;
 }

@@ -4,7 +4,7 @@ import SketchCanvas from "./components/SketchCanvas";
 function App() {
   return (
     <>
-      <SketchCanvas />
+      <SketchCanvas style={{ position: "fixed", inset: "0px", zIndex: "-1" }} />
     </>
   );
 }

@@ -32,7 +32,7 @@ export default class ParticleEngine {
 
   BrownianMove() {
     for (let p of this.particles) {
-      let angle = this.random() * Math.PI * 2;
+      const angle = this.random() * Math.PI * 2;
       p.applyForce(new Vector(Math.cos(angle), Math.sin(angle)));
     }
   }
@@ -47,7 +47,7 @@ export default class ParticleEngine {
             p.pos.x = ((p.pos.x % this.width) + this.width) % this.width;
             break;
           case "BOUNCE":
-            Math.min(Math.max(p.pos.x, 0), this.width);
+            p.pos.x = Math.min(Math.max(p.pos.x, 0), this.width);
             p.vel.x *= -1;
             break;
           case "RESPAWN":
@@ -64,7 +64,7 @@ export default class ParticleEngine {
             p.pos.y = ((p.pos.y % this.height) + this.height) % this.height;
             break;
           case "BOUNCE":
-            Math.min(Math.max(p.pos.y, 0), this.height);
+            p.pos.y = Math.min(Math.max(p.pos.y, 0), this.height);
             p.vel.y *= -1;
             break;
           case "RESPAWN":
@@ -105,7 +105,7 @@ class Particle {
   }
 
   applyForce(force: Vector) {
-    let f = force.copy();
+    const f = force.copy();
     this.acc.add(f);
   }
 
