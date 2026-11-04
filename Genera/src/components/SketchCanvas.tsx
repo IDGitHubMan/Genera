@@ -15,20 +15,23 @@ export default function SketchCanvas({ style }: CanvasProps) {
     let height = canvas.height;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    ctx.fillStyle = "rgb(0,0,0)";
+    ctx.fillRect(0, 0, width, height);
+    let p: ParticleEngine;
     const resize = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      console.log(width, p.width);
-      console.log(height, p.height);
-      p.width = width;
-      p.height = height;
+      if (p) {
+        p.width = width;
+        p.height = height;
+      }
     };
-    const p = new ParticleEngine(width, height, ctx);
     resize();
+    p = new ParticleEngine(width, height);
 
     const animate = () => {
       p.update();
-      p.render();
+      p.render(ctx);
       animationFrameRef.current = requestAnimationFrame(animate);
     };
     window.addEventListener("resize", resize);
