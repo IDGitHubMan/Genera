@@ -1,10 +1,10 @@
 import "./App.css";
-import SketchCanvas from "./components/SketchCanvas";
+import HeroCanvas from "./components/HeroCanvas";
 
 function App() {
   return (
     <>
-      <SketchCanvas style={{ position: "fixed", inset: "0px", zIndex: "-1" }} />
+      <HeroCanvas style={{ position: "fixed", inset: "0px", zIndex: "-1" }} />
     </>
   );
 }
