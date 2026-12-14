@@ -1,3 +1,4 @@
+import { mulberry32 } from "./Randoms";
 import Vector from "./Vector";
 
 export default class ParticleEngine {
@@ -8,6 +9,9 @@ export default class ParticleEngine {
   public particles: Particle[];
   public width: number;
   public height: number;
+  public seed: number;
+  public seedVal: number;
+  public mulb: Function;
 
   constructor(w: number, h: number) {
     this.c1 = [255, 255, 255];
@@ -17,13 +21,11 @@ export default class ParticleEngine {
     this.boundary = "BOUNCE";
     this.width = w;
     this.height = h;
-    for (let i = 0; i < 1000; i++) {
-      this.particles.push(new Particle(this));
-    }
+    this.mulb = mulberry32(0);
   }
 
   random() {
-    return Math.random();
+    return this.mulb();
   }
 
   BrownianMove() {
@@ -32,6 +34,8 @@ export default class ParticleEngine {
       p.applyForce(new Vector(Math.cos(angle), Math.sin(angle)));
     }
   }
+
+  ConstantMove() {}
 
   update() {
     this.BrownianMove();
