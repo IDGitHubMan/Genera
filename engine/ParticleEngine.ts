@@ -9,8 +9,6 @@ export default class ParticleEngine {
   public particles: Particle[];
   public width: number;
   public height: number;
-  public seed: number;
-  public seedVal: number;
   public mulb: Function;
 
   constructor(w: number, h: number) {
@@ -21,7 +19,10 @@ export default class ParticleEngine {
     this.boundary = "BOUNCE";
     this.width = w;
     this.height = h;
-    this.mulb = mulberry32(0);
+    this.mulb = mulberry32(1234);
+    for (let i = 0; i < 100; i++) {
+      this.particles.push(new Particle(this));
+    }
   }
 
   random() {
@@ -31,6 +32,7 @@ export default class ParticleEngine {
   BrownianMove() {
     for (let p of this.particles) {
       const angle = this.random() * Math.PI * 2;
+      console.log(angle);
       p.applyForce(new Vector(Math.cos(angle), Math.sin(angle)));
     }
   }
